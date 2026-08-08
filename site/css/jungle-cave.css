@@ -245,6 +245,22 @@ html.is-ready #world { opacity: 1; }
   pointer-events: none;
 }
 
+/* Text bed. Real footage has bright passages — backlit sun through the palm,
+   white water — where a text-shadow alone stops holding the type. This soft
+   centre pool sits under the copy only: it reads as lens falloff over dark
+   frames and rescues legibility over bright ones. */
+.chapter__copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 46% at 50% 50%,
+              rgba(3, 4, 5, 0.52) 0%,
+              rgba(3, 4, 5, 0.28) 45%,
+              transparent 72%);
+}
+
 .line {
   grid-area: 1 / 1;
   max-width: 30ch;

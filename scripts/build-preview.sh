@@ -60,7 +60,34 @@ done
 
 echo
 echo "==> preview frame sequences (${FW}x${FH}, $FRAMES each)"
+
+# Prefer REAL frames when site/assets/frames/<chapter> is populated: downsample
+# an evenly-spaced subset so the bundle stays small but the footage is genuine.
+# Falls back to generated stand-ins for chapters whose art hasn't landed yet.
+real_seq() { # real_seq <dir> -> 0 if real frames were used
+  local name="$1" src="$ROOT/site/assets/frames/$1" d="$WORK/frames/$1"
+  # A .placeholder marker means make-placeholders.sh wrote these, not real
+  # footage — never label stand-ins as real.
+  [ -f "$src/.placeholder" ] && return 1
+  local n; n=$(find "$src" -maxdepth 1 -name 'frame_*.jpg' 2>/dev/null | wc -l | tr -d ' ')
+  [ "$n" -ge "$FRAMES" ] || return 1
+  mkdir -p "$d"
+  local i out=1
+  for i in $(seq 0 $((FRAMES - 1))); do
+    # evenly sample across the real sequence
+    local pick=$(( 1 + i * (n - 1) / (FRAMES - 1) ))
+    "$FFMPEG" -hide_banner -loglevel error -y \
+      -i "$src/frame_$(printf '%04d' "$pick").jpg" \
+      -vf "scale=${FW}:-2:flags=lanczos" -q:v 7 \
+      "$d/frame_$(printf '%04d' "$out").jpg"
+    out=$((out + 1))
+  done
+  printf '  %-22s %s frames  (REAL footage, sampled from %s)\n' "$name" "$FRAMES" "$n"
+  return 0
+}
+
 seq_for() { # seq_for <dir> <c0> <c1> <c2> <label>
+  real_seq "$1" && return 0
   local d="$WORK/frames/$1"; mkdir -p "$d"
   "$FFMPEG" -hide_banner -loglevel error -y \
     -f lavfi -i "gradients=s=${FW}x${FH}:c0=$2:c1=$3:c2=$4:nb_colors=3:speed=0.09:d=3:r=20" \
@@ -69,7 +96,7 @@ seq_for() { # seq_for <dir> <c0> <c1> <c2> <label>
          drawtext=fontfile=$FONT:text='$5':fontcolor=white@0.28:fontsize=26:x=(w-tw)/2:y=h*0.82,
          drawtext=fontfile=$FONT:text='PLACEHOLDER':fontcolor=white@0.18:fontsize=14:x=(w-tw)/2:y=h*0.82+36" \
     -q:v 7 -start_number 1 "$d/frame_%04d.jpg"
-  printf '  %-22s %s frames\n' "$1" "$(find "$d" -name '*.jpg' | wc -l | tr -d ' ')"
+  printf "  %-22s %s frames  (placeholder)\n" "$1" "$(find "$d" -name '*.jpg' | wc -l | tr -d ' ')"
 }
 seq_for "ch03-acai-burst"     "0x080312" "0x3d1170" "0x9d4edd" "III · THE BERRY BURSTS"
 seq_for "ch04-waterfall-cave" "0x02090e" "0x14485e" "0x9fd0e0" "IV · THROUGH THE WATERFALL"

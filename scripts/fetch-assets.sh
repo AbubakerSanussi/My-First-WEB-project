@@ -87,6 +87,7 @@ do
   echo "--- $pair"
   bash "$SKILL/extract-frames.sh" "$VID/$pair.mp4" "$FRM/$pair" 180 >/dev/null
   bash "$SKILL/compress-frames.sh" "$FRM/$pair" 1600 88
+  rm -f "$FRM/$pair/.placeholder"   # these are real now
 done
 
 echo

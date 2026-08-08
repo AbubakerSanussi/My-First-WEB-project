@@ -133,7 +133,7 @@ window.JC_CHAPTERS = [
     media: {
       kind: "frames",
       dir: "assets/frames/ch03-acai-burst",
-      count: 180,
+      count: 179,
       /* Mobile renders every Nth frame to cut memory and bandwidth. */
       mobileStride: 3
     },
@@ -168,7 +168,7 @@ window.JC_CHAPTERS = [
     media: {
       kind: "frames",
       dir: "assets/frames/ch04-waterfall-cave",
-      count: 180,
+      count: 179,
       mobileStride: 3
     },
     swapHint: "assets/video/waterfall.mp4 — real waterfall / water footage",

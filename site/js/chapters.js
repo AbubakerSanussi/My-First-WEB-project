@@ -53,9 +53,16 @@
      circleNeon  neon circular mark → chapter X logo moment
 ---------------------------------------------------------------------------- */
 window.JC_BRAND = {
-  primary:    null,  // e.g. "assets/brand/logo-primary.png"
+  /* Each slot is either null, a path string, or { src, blend }.
+     
+     blend: "screen" is for artwork supplied on SOLID BLACK rather than
+     transparency — the neon lockups are like this. Screen blending drops pure
+     black to nothing and keeps the glow, so the mark sits on the footage
+     instead of punching a black rectangle through it. Use plain paths (or
+     blend: "normal") for transparent PNGs. */
+  primary:    null,  // e.g. { src: "assets/brand/logo-neon.png", blend: "screen" }
   circle:     null,  // e.g. "assets/brand/logo-circle.png"
-  circleNeon: null   // e.g. "assets/brand/logo-circle-neon.png"
+  circleNeon: null   // e.g. { src: "assets/brand/logo-neon.png", blend: "screen" }
 };
 
 window.JC_CHAPTERS = [

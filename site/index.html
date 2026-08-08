@@ -268,10 +268,15 @@
      ---------------------------------------------------------------------- */
   const BRAND = window.JC_BRAND || {};
   for (const slot of document.querySelectorAll(".brand-slot")) {
-    const src = BRAND[slot.dataset.brand];
-    if (!src) continue;                       // keep the typographic fallback
+    const entry = BRAND[slot.dataset.brand];
+    if (!entry) continue;                     // keep the typographic fallback
+    const src = typeof entry === "string" ? entry : entry.src;
+    const blend = typeof entry === "string" ? null : entry.blend;
+    if (!src) continue;
     const img = new Image();
     img.src = src;
+    // Neon artwork comes on solid black; screen blending drops the black.
+    if (blend) img.style.mixBlendMode = blend;
     img.alt = "Jungle Cave";
     img.className = "brand-logo brand-logo--" + slot.dataset.fallback;
     img.onload = () => {

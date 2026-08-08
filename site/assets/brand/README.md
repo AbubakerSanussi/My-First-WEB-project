@@ -7,11 +7,40 @@ else needs changing.
 
 | File | Used where | Notes |
 |---|---|---|
-| `logo-primary.png` | Loader, nav | Primary horizontal lockup. Transparent PNG. ~1200px wide. |
-| `logo-circle.png` | Reserved | Circular mark. Transparent PNG, square. |
-| `logo-circle-neon.png` | Chapter X logo moment | Neon circular mark. Transparent PNG, square, ~800px. |
+| `logo-primary.png` | Loader, nav | Primary horizontal lockup. |
+| `logo-neon.png` | Chapter X logo moment | The neon lockup. |
+| `logo-circle.png` | Reserved | Circular mark, square. |
 | `favicon.png` | Browser tab | 512×512 PNG. |
 | `og-image.jpg` | Social sharing | 1200×630 JPG. |
+
+Point `JC_BRAND` in `site/js/chapters.js` at whichever files you add:
+
+```js
+window.JC_BRAND = {
+  primary:    { src: "assets/brand/logo-neon.png", blend: "screen" },
+  circleNeon: { src: "assets/brand/logo-neon.png", blend: "screen" }
+};
+```
+
+## Which artwork to supply — this matters
+
+Two versions have been shown so far and they behave very differently on this
+site, which is dark throughout:
+
+**Neon on solid black** — the right choice. Set `blend: "screen"`, which drops
+pure black to nothing and keeps the glow, so the mark sits *in* the footage
+rather than punching a rectangle through it. This is the version to send.
+
+**The lockup on solid white** — wrong for a dark site. A white rectangle over
+cave footage reads as a mistake, and `blend: "multiply"` (the inverse trick)
+would knock out the white but also crush the black keyline around JUNGLE and
+kill the neon glow.
+
+**Transparent PNG** — best of all if you can export it. Use a plain path string
+with no `blend`, and it composites correctly on any background.
+
+If only the white-background file exists, the fix is a background removal in
+your editor, not a CSS blend.
 
 ## Why these are not here already
 
@@ -26,6 +55,12 @@ entire text content is:
 It contains **zero embedded images** (`/Subtype /Image` count: 0). The XLSX is a
 status table (PNG ✓, JPG ✓, PDF ✓, SVG/AI/EPS ✗). Neither file carries the
 actual artwork — the PNG/JPG the manifest refers to were not attached.
+
+The logo artwork has since been shown several times in conversation — primary,
+neon-on-black, and the cup mockups — but **images have not been reaching the
+filesystem in this setup**, while `.mp4`, `.html`, `.xlsx` and `.pdf` all
+arrive normally. Two routes that do work: **zip the PNGs and send the archive**,
+or **commit them to this repo** directly.
 
 The brief was explicit that the canonical logos must be used exactly and never
 redrawn, regenerated or altered, so nothing here was invented. Drop the real

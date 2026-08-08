@@ -44,6 +44,9 @@ CH="
 09-seating|0x050a06|0x1d3a1c|0x86a05a|0.9|IX · THE EXPERIENCE
 10-cave-opening|0x0d0903|0x4d3308|0xf5c069|0.8|X · FINAL REVEAL
 11-acai-cup|0x08040e|0x2d0f52|0x9d4edd|0.8|IX · THE CUP
+cup-1-plain|0x0a0410|0x2d0f52|0x5B1E99|0.8|STAGE 1 · PLAIN SWIRL
+cup-2-explode|0x0a0410|0x4a1470|0xc77dff|0.8|STAGE 2 · TOPPINGS FLY IN
+cup-3-loaded|0x0a0410|0x3d1170|0x9d4edd|0.8|STAGE 3 · LOADED CUP
 "
 
 echo "==> preview stills (${W}x${H})"

@@ -218,7 +218,91 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* Backend 3 — VIDEO. Real footage, scrubbed by scroll or autoplaying.      */
+  /* Backend 3 — STAGES. A product built in steps as you scroll.             */
+  /* ----------------------------------------------------------------------
+     Not a camera move — a state change. Given N plates of the same subject at
+     successive stages (bare cup, toppings in mid-air, finished cup), scroll
+     holds on each stage, then cross-dissolves to the next. Each stage also
+     drifts and settles slightly so a held frame never looks frozen.
+
+     Cheaper and sharper than animating the build: three real photographs beat
+     a generated morph, and the dissolve happens on the scroll the visitor is
+     already driving.
+  ---------------------------------------------------------------------- */
+
+  class StagesBackend {
+    constructor(media, bg) {
+      this.media = media;
+      this.bg = bg;
+      this.srcs = media.stages || [];
+      this.images = new Array(this.srcs.length);
+      this.started = false;
+      this.ready = false;
+      /* Fraction of each step spent dissolving; the rest is a hold. */
+      this.mix = media.mix == null ? 0.42 : media.mix;
+    }
+
+    load(onProgress) {
+      if (this.started) return this.promise;
+      this.started = true;
+      this.promise = new Promise((resolve) => {
+        let settled = 0;
+        const done = () => {
+          settled += 1;
+          if (settled === 1) this.ready = true;
+          onProgress && onProgress(settled / this.srcs.length);
+          if (settled === this.srcs.length) resolve();
+        };
+        this.srcs.forEach((src, i) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.onload = done;
+          img.onerror = done;
+          img.src = asset(src);
+          this.images[i] = img;
+        });
+      });
+      return this.promise;
+    }
+
+    /* Quantised so held frames don't repaint every tick. */
+    stateAt(p) { return Math.round(clamp(p, 0, 1) * 400); }
+
+    draw1(ctx, w, h, img, alpha, drift) {
+      if (!img || !img.naturalWidth) return false;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const tinted = this.media.tintable && window.JC_TINT;
+      if (tinted) ctx.filter = tintFilter();
+      // a slow settle within the stage: never static, never distracting
+      coverDraw(ctx, img, img.naturalWidth, img.naturalHeight, w, h,
+                1.06 - drift * 0.05, 0, drift * 0.16 - 0.08);
+      if (tinted) ctx.filter = "none";
+      ctx.restore();
+      return true;
+    }
+
+    drawAt(ctx, w, h, p) {
+      const n = this.images.length;
+      if (!n) return false;
+      if (n === 1) return this.draw1(ctx, w, h, this.images[0], 1, easeInOut(p));
+
+      const pos = clamp(p, 0, 1) * (n - 1);
+      const i = Math.min(Math.floor(pos), n - 2);
+      const frac = pos - i;
+
+      // hold, then dissolve across the last `mix` of the step
+      const start = 1 - this.mix;
+      const cross = frac <= start ? 0 : easeInOut((frac - start) / this.mix);
+
+      let drew = this.draw1(ctx, w, h, this.images[i], 1, frac);
+      if (cross > 0) drew = this.draw1(ctx, w, h, this.images[i + 1], cross, frac) || drew;
+      return drew;
+    }
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Backend 4 — VIDEO. Real footage, scrubbed by scroll or autoplaying.      */
   /* ---------------------------------------------------------------------- */
 
   class VideoBackend {
@@ -286,6 +370,7 @@
   function makeBackend(chapter) {
     const m = chapter.media || {};
     if (m.kind === "frames") return new FramesBackend(m, chapter.bg);
+    if (m.kind === "stages") return new StagesBackend(m, chapter.bg);
     if (m.kind === "video") return new VideoBackend(m, chapter.bg);
     return new StillBackend(m, chapter.bg);
   }

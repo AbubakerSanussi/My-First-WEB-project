@@ -41,6 +41,9 @@ CHAPTERS="
 09-seating|0x0d1409|0x4b7a3a|IX  THE EXPERIENCE
 10-cave-opening|0x1a1206|0xf5c069|X  FINAL REVEAL
 11-acai-cup|0x08040e|0x7A2CC8|IX  THE CUP
+cup-1-plain|0x0a0410|0x5B1E99|STAGE 1  PLAIN SWIRL
+cup-2-explode|0x0a0410|0x9d4edd|STAGE 2  TOPPINGS
+cup-3-loaded|0x0a0410|0x7A2CC8|STAGE 3  LOADED CUP
 "
 
 echo "==> chapter stills"

@@ -365,15 +365,25 @@ window.JC_CHAPTERS = [
     scrollVh: 620,
     bg: "#08040e",
     media: {
-      kind: "frames",
-      dir: "assets/frames/ch09-cup-turntable",
-      count: 180,
-      mobileStride: 3,
-      /* Lets the flavour switcher recolour this chapter live. ONE generated
-         turntable becomes every flavour via hue rotation — no extra renders. */
+      /* THREE STAGES, built by scroll — the business model as a product shot:
+         bare swirl, toppings in mid-air, finished cup. Scroll holds on each
+         stage then dissolves to the next.
+
+         These are the three supplied cup photographs. Drop them in
+         assets/images/ under these names and the chapter is real art. */
+      kind: "stages",
+      stages: [
+        "assets/images/cup-1-plain.png",     // just the açaí swirl
+        "assets/images/cup-2-explode.png",   // toppings suspended mid-air
+        "assets/images/cup-3-loaded.png"     // finished, loaded cup
+      ],
+      /* Fraction of each step spent dissolving; the rest holds. */
+      mix: 0.42,
+      /* The flavour switcher recolours the swirl live — one set of three
+         photographs becomes every flavour, no reshoot. */
       tintable: true
     },
-    swapHint: "assets/video/cup-turntable.mp4 — a real 360° turntable of the branded cup",
+    swapHint: "Replace the three assets/images/cup-*.png with studio shots of the real cup",
     transition: { type: "droplet", band: 0.14 },
     brandPresence: 1,
     /* Drives the switcher. `hue` is degrees of rotation from the base açaí
@@ -390,14 +400,21 @@ window.JC_CHAPTERS = [
     ],
     copy: [
       {
-        in: 0.03, out: 0.22,
-        eyebrow: "Chapter IX · The cup",
-        heading: "One cup,\nyour rules",
-        body: "Turn it. This is what you're building."
+        in: 0.02, out: 0.22,
+        eyebrow: "Step one",
+        heading: "Choose\nyour flavour",
+        body: "Fill your cup with as little or as much as you like."
       },
       {
-        in: 0.74, out: 0.97,
-        heading: "Then weigh it",
+        in: 0.40, out: 0.60,
+        eyebrow: "Step two",
+        heading: "Pile it on",
+        body: "Fresh fruit, sauces on tap, crunchy bites. The whole topping wall."
+      },
+      {
+        in: 0.78, out: 0.97,
+        eyebrow: "Step three",
+        heading: "Weigh it,\npay, enjoy",
         body: "One price per 100g. However you filled it."
       }
     ]

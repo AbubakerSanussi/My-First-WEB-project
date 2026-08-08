@@ -1,0 +1,25 @@
+node_modules/
+.DS_Store
+*.log
+
+# ---------------------------------------------------------------------------
+# Generated / downloaded media is NOT committed. It is large, binary, and
+# reproducible. Populate it with one command:
+#
+#   bash scripts/fetch-assets.sh        real generated art (needs CDN access)
+#   bash scripts/make-placeholders.sh   labelled stand-ins, works offline
+#
+# Your own real footage in site/assets/video/ is ignored too — keep master
+# files in your own storage, not in git.
+# ---------------------------------------------------------------------------
+site/assets/frames/*/
+site/assets/images/*.png
+site/assets/images/*.jpg
+site/assets/video/*.mp4
+site/assets/video/*.mov
+
+# Brand artwork: add your official files here. They are ignored by default so
+# logo masters are not committed by accident — delete these two lines if you
+# want them version-controlled with the site.
+site/assets/brand/*.png
+site/assets/brand/*.jpg

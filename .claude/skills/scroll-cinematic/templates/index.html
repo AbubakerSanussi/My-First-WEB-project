@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- EDIT: title / description / brand ---------------------------------- -->
+  <title>BRAND — Tagline goes here</title>
+  <meta name="description" content="One-line description of the site." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- First frame of the hero sequence: makes the opening paint instant. -->
+  <link rel="preload" as="image" href="frames/spin/frame_0001.jpg" />
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav__brand" href="#top">BRAND</a>
+    <div class="nav__links">
+      <a href="#features">Features</a>
+      <a href="#detail">Detail</a>
+      <a href="#stats">Numbers</a>
+      <a href="#cta">Get started</a>
+    </div>
+  </nav>
+
+  <!-- ==================================================================== -->
+  <!-- HERO — scrub section 1                                               -->
+  <!-- ==================================================================== -->
+  <section class="scrub" id="hero">
+    <div class="stage">
+      <canvas></canvas>
+
+      <div class="overlay">
+        <!-- data-in / data-out are progress windows (0 → 1) through the section -->
+        <div class="overlay__line" data-in="0.02" data-out="0.22">
+          <p class="eyebrow">Eyebrow line</p>
+          <h1>The headline that opens the film</h1>
+        </div>
+
+        <div class="overlay__line overlay__line--wide" data-in="0.34" data-out="0.55">
+          <h2>Second beat</h2>
+          <p class="lead">A sentence that lands as the camera comes around.</p>
+        </div>
+
+        <div class="overlay__line overlay__line--wide" data-in="0.68" data-out="0.95">
+          <h2>Third beat</h2>
+          <p class="lead">The closing thought before the page hands off to content.</p>
+        </div>
+      </div>
+
+      <div class="loader">
+        <div class="loader__track"><div class="loader__bar" data-progress-bar></div></div>
+        <div class="loader__label" data-progress-label>0%</div>
+      </div>
+
+      <div class="scroll-cue">Scroll</div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- FEATURES                                                             -->
+  <!-- ==================================================================== -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">What you get</p>
+        <h2>Three reasons this exists</h2>
+        <p class="lead">Replace with real benefit copy — specific beats clever.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-reveal data-reveal-delay="0">
+          <div class="card__num">01</div>
+          <h3>First benefit</h3>
+          <p>One or two sentences of concrete detail.</p>
+        </article>
+        <article class="card" data-reveal data-reveal-delay="0.1">
+          <div class="card__num">02</div>
+          <h3>Second benefit</h3>
+          <p>One or two sentences of concrete detail.</p>
+        </article>
+        <article class="card" data-reveal data-reveal-delay="0.2">
+          <div class="card__num">03</div>
+          <h3>Third benefit</h3>
+          <p>One or two sentences of concrete detail.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- DETAIL — scrub section 2 (delete this block for a single-clip site)   -->
+  <!-- ==================================================================== -->
+  <section class="scrub" id="detail">
+    <div class="stage">
+      <canvas></canvas>
+
+      <div class="overlay">
+        <div class="overlay__line overlay__line--wide" data-in="0.08" data-out="0.45">
+          <p class="eyebrow">Inside</p>
+          <h2>The second clip beat</h2>
+        </div>
+        <div class="overlay__line overlay__line--wide" data-in="0.58" data-out="0.95">
+          <h2>And its payoff</h2>
+          <p class="lead">Keep overlay copy short — it competes with the footage.</p>
+        </div>
+      </div>
+
+      <div class="loader">
+        <div class="loader__track"><div class="loader__bar" data-progress-bar></div></div>
+        <div class="loader__label" data-progress-label>0%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- STATS                                                                -->
+  <!-- ==================================================================== -->
+  <section class="section section--alt" id="stats">
+    <div class="wrap">
+      <div class="stats">
+        <div data-reveal>
+          <div class="stat__value">100+</div>
+          <div class="stat__label">Metric one</div>
+        </div>
+        <div data-reveal data-reveal-delay="0.08">
+          <div class="stat__value">24h</div>
+          <div class="stat__label">Metric two</div>
+        </div>
+        <div data-reveal data-reveal-delay="0.16">
+          <div class="stat__value">4.9★</div>
+          <div class="stat__label">Metric three</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- CTA                                                                  -->
+  <!-- ==================================================================== -->
+  <section class="section" id="cta">
+    <div class="wrap cta" data-reveal>
+      <h2>The ask</h2>
+      <p class="lead" style="margin-inline:auto">One sentence that makes the next click obvious.</p>
+      <p style="margin-top:2rem">
+        <a class="btn" href="#top">Primary action</a>
+        <a class="btn btn--ghost" href="#features">Secondary</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="section" style="padding-block:0">
+    <div class="wrap footer">
+      <span>© <span id="year"></span> BRAND</span>
+      <span>Built with the scroll-cinematic pipeline</span>
+    </div>
+  </footer>
+
+  <!-- Lenis: smooth scroll. The engine runs fine if this fails to load. -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ==================================================================
+       SCRUB CONFIG — one entry per generated clip.
+       `frameCount` must match what extract-frames.sh actually wrote
+       (it prints the count); a section whose element is missing is skipped.
+       ================================================================== */
+    window.SCRUB_SECTIONS = [
+      {
+        section:    "#hero",
+        frameCount: 179,
+        bg:         "#0a0a12",
+        framePath:  (i) => `frames/spin/frame_${String(i).padStart(4, "0")}.jpg`
+      },
+      {
+        section:    "#detail",
+        frameCount: 179,
+        bg:         "#0a0a12",
+        framePath:  (i) => `frames/explode/frame_${String(i).padStart(4, "0")}.jpg`
+      }
+    ];
+  </script>
+  <script src="scroll-cinematic.js"></script>
+</body>
+</html>

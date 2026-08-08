@@ -52,6 +52,21 @@
      circle      circular mark      → reserved
      circleNeon  neon circular mark → chapter X logo moment
 ---------------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------------
+   PACING
+
+   Multiplies every chapter's scrollVh. The film ran ~57 viewport heights end
+   to end originally — 40-odd swipes before reaching a CTA — and is now ~18.
+   Turn this down for a tighter cut, up for a slower one. Nothing else needs
+   changing: copy windows are fractions of each chapter, so they scale with it.
+
+   Watch the floor. A chapter's usable travel is (scrollVh - 100), so at 150vh
+   there are only 50vh of scroll to move 180 frames. Below that the sequences
+   stop reading as motion and start flicking. If you need it shorter still,
+   merge chapters rather than shrinking them — say the word and I'll do it.
+---------------------------------------------------------------------------- */
+window.JC_PACE = 1;
+
 window.JC_BRAND = {
   /* Each slot is either null, a path string, or { src, blend }.
      
@@ -72,7 +87,7 @@ window.JC_CHAPTERS = [
     number: "I",
     title: "Enter the Amazon",
     /* Section height in vh. Taller = slower, more luxurious travel. */
-    scrollVh: 460,
+    scrollVh: 150,
     bg: "#030705",
     media: {
       /* REAL FOOTAGE — aerial drone over misted Amazon canopy. */
@@ -104,7 +119,7 @@ window.JC_CHAPTERS = [
     id: "deeper",
     number: "II",
     title: "Deeper Into the Jungle",
-    scrollVh: 420,
+    scrollVh: 150,
     bg: "#040a06",
     media: {
       /* REAL FOOTAGE — FPV flight down a mossy waterfall gorge. */
@@ -123,15 +138,14 @@ window.JC_CHAPTERS = [
     },
     copy: [
       {
-        in: 0.08, out: 0.40,
+        in: 0.06, out: 0.42,
         eyebrow: "Chapter II",
         heading: "Deeper",
-        body: "Past the buttress roots. Under the vines. The canopy closes overhead and the air turns green."
+        body: "Past the buttress roots, under the vines. The air turns green."
       },
       {
-        in: 0.50, out: 0.76,
-        heading: "Something moves ahead",
-        body: "A macaw breaks from the branches and the camera follows."
+        in: 0.52, out: 0.76,
+        heading: "Something moves ahead"
       }
     ]
   },
@@ -142,7 +156,7 @@ window.JC_CHAPTERS = [
     number: "III",
     title: "The Fruit Discovery",
     /* Longest chapter — this is the first of the three scrubbed set-pieces. */
-    scrollVh: 620,
+    scrollVh: 200,
     bg: "#0a0410",
     media: {
       kind: "frames",
@@ -177,7 +191,7 @@ window.JC_CHAPTERS = [
     id: "water",
     number: "IV",
     title: "Water",
-    scrollVh: 560,
+    scrollVh: 175,
     bg: "#040a0d",
     media: {
       kind: "frames",
@@ -213,7 +227,7 @@ window.JC_CHAPTERS = [
     id: "cave",
     number: "V",
     title: "The Hidden Cave",
-    scrollVh: 440,
+    scrollVh: 150,
     bg: "#050505",
     media: {
       kind: "still",
@@ -225,15 +239,10 @@ window.JC_CHAPTERS = [
     transition: { type: "mist", band: 0.18 },
     copy: [
       {
-        in: 0.08, out: 0.40,
+        in: 0.06, out: 0.88,
         eyebrow: "Chapter V",
-        heading: "A cave nobody\nput on a map",
-        body: "Limestone, moss, running water. Older than every recipe we have."
-      },
-      {
-        in: 0.56, out: 0.92,
         heading: "There is light\ninside the mountain",
-        body: "Which means someone got here first."
+        body: "Limestone, moss, running water — and someone got here first."
       }
     ]
   },
@@ -244,7 +253,7 @@ window.JC_CHAPTERS = [
     number: "VI",
     title: "Discover Jungle Cave",
     /* The reveal — the second scrubbed set-piece, and the longest hold. */
-    scrollVh: 640,
+    scrollVh: 200,
     bg: "#0a0705",
     media: {
       kind: "frames",
@@ -281,7 +290,7 @@ window.JC_CHAPTERS = [
     id: "store",
     number: "VII",
     title: "The Store Reveal",
-    scrollVh: 480,
+    scrollVh: 150,
     bg: "#0d0906",
     media: {
       kind: "still",
@@ -294,15 +303,10 @@ window.JC_CHAPTERS = [
     brandPresence: 0.7,
     copy: [
       {
-        in: 0.06, out: 0.34,
+        in: 0.06, out: 0.88,
         eyebrow: "Chapter VII",
         heading: "Engineered\ninto the mountain",
-        body: "Soft-serve machines recessed into raw stone. Blenders in carved alcoves. Wells set flush into counters that grow out of the cave floor."
-      },
-      {
-        in: 0.48, out: 0.90,
-        heading: "Ancient nature.\nModern technology.",
-        body: "Brushed steel against wet rock. Nothing temporary. Nothing bolted on."
+        body: "Machines recessed into raw stone. Brushed steel against wet rock. Nothing bolted on."
       }
     ]
   },
@@ -312,7 +316,7 @@ window.JC_CHAPTERS = [
     id: "products",
     number: "VIII",
     title: "Products",
-    scrollVh: 520,
+    scrollVh: 155,
     bg: "#0b0610",
     media: {
       kind: "still",
@@ -362,7 +366,7 @@ window.JC_CHAPTERS = [
     title: "The Cup",
     /* The product turntable. Long, so a full revolution reads as one slow
        continuous rotation rather than a spin. */
-    scrollVh: 620,
+    scrollVh: 190,
     bg: "#08040e",
     media: {
       /* THREE STAGES, built by scroll — the business model as a product shot:
@@ -444,7 +448,7 @@ window.JC_CHAPTERS = [
     id: "experience",
     number: "X",
     title: "The Jungle Cave Experience",
-    scrollVh: 440,
+    scrollVh: 150,
     bg: "#080a07",
     media: {
       kind: "still",
@@ -457,13 +461,8 @@ window.JC_CHAPTERS = [
     brandPresence: 0.9,
     copy: [
       {
-        in: 0.06, out: 0.38,
-        eyebrow: "Chapter IX · How it works",
-        heading: "Choose. Pile it on.\nWeigh. Pay.",
-        body: "Fill your cup with as much açaí or froyo as you like, work the topping wall, then put it on the scale. One price per 100g."
-      },
-      {
-        in: 0.52, out: 0.90,
+        in: 0.06, out: 0.90,
+        eyebrow: "Chapter X",
         heading: "Every cup\nis yours",
         body: "Greenery, purple neon, and a very long topping wall."
       }
@@ -475,7 +474,7 @@ window.JC_CHAPTERS = [
     id: "reveal",
     number: "XI",
     title: "Final Reveal",
-    scrollVh: 520,
+    scrollVh: 155,
     bg: "#0c0803",
     media: {
       kind: "still",

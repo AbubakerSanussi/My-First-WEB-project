@@ -12,7 +12,7 @@
 #   bash scripts/make-flavour-colourways.sh
 #
 # It hue-shifts site/assets/frames/ch09-cup-turntable into one directory per
-# flavour. Then, in site/js/chapters.js, drop `tintable: true` and give each
+# flavour. Then, in site/js/experience-chapters.js, drop `tintable: true` and give each
 # flavour its own `dir` — the switcher will swap sequences rather than filter.
 #
 # Baking is also the honest path once you have a REAL turntable per flavour
@@ -28,7 +28,7 @@ FFMPEG="$(bash "$ROOT/.claude/skills/scroll-cinematic/scripts/ensure-ffmpeg.sh")
 [ -d "$SRC" ] || { echo "no base turntable at $SRC — run fetch-assets.sh first" >&2; exit 1; }
 
 # flavour | hue degrees | saturation | brightness
-# These mirror the flavourSwitcher values in site/js/chapters.js. Keep them in
+# These mirror the flavourSwitcher values in site/js/experience-chapters.js. Keep them in
 # sync, or the live filter and the baked frames will disagree.
 FLAVOURS="
 strawberry|62|0.78|1.24
@@ -55,4 +55,4 @@ printf '%s\n' "$FLAVOURS" | while IFS='|' read -r name hue sat bri; do
 done
 
 echo
-echo "Done. Point each flavour at its dir in site/js/chapters.js and remove tintable."
+echo "Done. Point each flavour at its dir in site/js/experience-chapters.js and remove tintable."

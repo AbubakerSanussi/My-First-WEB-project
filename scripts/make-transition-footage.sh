@@ -13,7 +13,7 @@
 # to 16:9 before scaling — the action band survives, the letterboxing doesn't.
 #
 # Output: site/assets/frames/tr-<name>/frame_0001.jpg …
-# Wire it up in site/js/chapters.js:
+# Wire it up in site/js/experience-chapters.js:
 #   transition: { type: "footage", dir: "assets/frames/tr-<name>", count: N, band: 0.18 }
 # ============================================================================
 set -euo pipefail

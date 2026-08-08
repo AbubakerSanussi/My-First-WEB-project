@@ -13,7 +13,7 @@ else needs changing.
 | `favicon.png` | Browser tab | 512×512 PNG. |
 | `og-image.jpg` | Social sharing | 1200×630 JPG. |
 
-Point `JC_BRAND` in `site/js/chapters.js` at whichever files you add:
+Point `JC_BRAND` in `site/js/experience-chapters.js` at whichever files you add:
 
 ```js
 window.JC_BRAND = {

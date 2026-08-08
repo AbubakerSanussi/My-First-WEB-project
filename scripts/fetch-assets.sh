@@ -17,7 +17,7 @@
 #   1. Downloads 10 chapter stills           -> site/assets/images/
 #   2. Downloads 3 cinematic clips           -> site/assets/video/
 #   3. Extracts + compresses each clip       -> site/assets/frames/<chapter>/
-#   4. Prints the frame counts to put in site/js/chapters.js
+#   4. Prints the frame counts to put in site/js/experience-chapters.js
 #
 # If a URL has expired, re-run the generation or grab a fresh link from the
 # Higgsfield app — the job IDs are listed beside each asset.
@@ -97,7 +97,7 @@ do
 done
 
 echo
-echo "==> frame counts — put these in site/js/chapters.js (media.count)"
+echo "==> frame counts — put these in site/js/experience-chapters.js (media.count)"
 for d in "$FRM"/*/; do
   n=$(find "$d" -name 'frame_*.jpg' | wc -l | tr -d ' ')
   printf '  %-24s count: %s\n' "$(basename "$d")" "$n"

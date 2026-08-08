@@ -74,8 +74,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Nothing scrolls until the loader lifts. */
-html:not(.is-ready) body { overflow: hidden; height: 100vh; }
+/* Nothing scrolls until the loader lifts — on the cinematic page only. The
+   short page (body.page) has no loader, so it must never be gated on a class
+   that will never be set. */
+html:not(.is-ready) body:not(.page) { overflow: hidden; height: 100vh; }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -989,3 +991,443 @@ html.past-first .scroll-cue { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .switcher { position: static; height: auto; padding-block: 3rem; }
 }
+
+/* ============================================================================
+   THE SHORT PAGE
+   An ordinary site with reels between its parts. Content blocks are opaque and
+   scroll normally; reels are sticky canvases carrying real footage.
+   ========================================================================= */
+
+.page { background: var(--bg); }
+
+/* announcement strip */
+.strip {
+  background: var(--jc-purple);
+  color: #fff;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+}
+
+.strip a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the nav is a real bar on this page, not a floating overlay */
+.nav--solid {
+  position: sticky;
+  top: 0;
+  opacity: 1;
+  mix-blend-mode: normal;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.9rem;
+}
+
+/* --- reels ------------------------------------------------------------- */
+
+.reel { position: relative; background: var(--bg); }
+
+.reel__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.reel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.reel.is-ready canvas { opacity: 1; }
+
+.reel__grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(3,4,5,0.66) 0%, transparent 30%, transparent 58%, rgba(3,4,5,0.9) 100%),
+    radial-gradient(ellipse 74% 58% at 50% 46%, transparent 40%, rgba(3,4,5,0.6) 100%);
+}
+
+.reel__caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(3rem, 10vh, 6rem);
+  translate: -50% 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4.2vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow: 0 2px 50px rgba(0,0,0,0.85);
+}
+
+.reel__cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  translate: -50% 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  animation: cue 2.6s ease-in-out infinite;
+}
+
+/* --- hero -------------------------------------------------------------- */
+
+.hero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 0 var(--pad);
+  gap: 0.2rem;
+}
+
+.hero__logo { display: contents; }
+.brand-logo--hero { width: min(560px, 78vw); height: auto; margin-bottom: 0.6rem; }
+
+.hero__mark {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 8rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 60px rgba(0,0,0,0.8);
+}
+
+.hero__mark .script {
+  display: block;
+  font-size: 0.78em;
+  margin-top: -0.06em;
+  color: var(--jc-neon);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--jc-neon) 55%, transparent);
+}
+
+.hero__dots {
+  margin: 1.1rem 0 0;
+  font-weight: 800;
+  font-size: clamp(0.6rem, 1.5vw, 0.76rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hero__dots span { color: var(--jc-neon); margin: 0 0.5em; }
+
+.hero__lead {
+  margin: 1.1rem auto 0;
+  max-width: 44ch;
+  color: var(--ink-dim);
+  font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+  text-shadow: 0 1px 26px rgba(0,0,0,0.9);
+}
+
+.actions--center { justify-content: center; margin-top: 1.9rem; }
+
+/* --- content blocks ---------------------------------------------------- */
+
+.block {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  padding: clamp(4rem, 11vh, 7rem) 0;
+}
+
+.block--alt { background: #07070c; }
+
+.block h2 { font-size: clamp(2rem, 5.6vw, 3.6rem); }
+
+.block__lead {
+  margin: 1rem 0 0;
+  max-width: 52ch;
+  color: var(--ink-dim);
+}
+
+/* menu cards */
+.menu {
+  margin-top: clamp(2rem, 5vh, 3rem);
+  display: grid;
+  gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.card {
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.035);
+  transition: border-color 0.35s, transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
+}
+
+.card:hover { border-color: var(--jc-purple); transform: translateY(-4px); }
+.card h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); margin-bottom: 0.5rem; }
+.card p { margin: 0; font-size: 0.88rem; color: var(--ink-dim); }
+
+.card__kicker {
+  margin: 0 0 0.5rem;
+  font-weight: 800;
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--jc-neon);
+}
+
+.card--feature { background: rgba(122,44,200,0.42); border-color: var(--jc-purple); }
+.card--feature .card__kicker { color: rgba(255,255,255,0.82); }
+.card--feature p { color: rgba(255,255,255,0.9); }
+
+.block .flavours { justify-content: flex-start; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
+
+/* footer on the short page */
+.page .footer {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding: 2.4rem var(--pad) 3rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  background: var(--bg);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .reel { height: auto !important; }
+  .reel__stage { position: relative; height: 62vh; }
+  .hero { position: absolute; }
+  .reel--hero { height: auto !important; }
+  .reel--hero .reel__stage { height: 88vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel { height: auto !important; }
+  .reel__stage { position: relative; height: 70vh; }
+  .reel__cue { animation: none; }
+}
+
+/* ============================================================================
+   FLAVOUR CAROUSEL — cups on an arc
+   Light panel, because the cup photography sits on white.
+   ========================================================================= */
+
+.block--light {
+  background: var(--jc-cream);
+  color: var(--jc-ink);
+}
+
+.block--light .sec-eyebrow { color: var(--jc-purple); }
+.block--light h2 { color: var(--jc-ink); }
+.block--light .script { color: var(--jc-purple); }
+
+.carousel {
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.carousel__stage {
+  position: relative;
+  height: clamp(260px, 40vh, 420px);
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.carousel__stage.is-dragging { cursor: grabbing; }
+
+.cup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 17vw, 230px);
+  margin-left: calc(clamp(150px, 17vw, 230px) / -2);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 0.9, 0.26, 1),
+              opacity 0.45s ease, filter 0.45s ease;
+  will-change: transform, opacity;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cup img { width: 100%; height: auto; }
+
+/* Stand-in cup, drawn in CSS, until the photography lands. */
+.cup__shape { position: relative; aspect-ratio: 3 / 4; }
+
+.cup__swirl {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 56%;
+  border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse 60% 40% at 40% 22%, rgba(255,255,255,0.5), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--sw) 82%, white), var(--sw) 55%,
+                    color-mix(in srgb, var(--sw) 72%, black));
+  box-shadow: inset 0 -12px 22px rgba(0,0,0,0.16);
+}
+
+.cup__body {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 48%;
+  bottom: 0;
+  background: linear-gradient(180deg, #fff 0%, #f4f2f6 72%, #e6e2ec 100%);
+  border-radius: 6px 6px 34% 34% / 4px 4px 16% 16%;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.1), 0 20px 36px rgba(34,26,46,0.16);
+}
+
+.cup__band {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 66%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--jc-purple);
+  opacity: 0.85;
+}
+
+/* --- meta ---------------------------------------------------------------- */
+
+.carousel__meta { text-align: center; margin-top: clamp(0.5rem, 2vh, 1.2rem); }
+
+.carousel__note {
+  margin: 0 0 0.3rem;
+  font-weight: 800;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--jc-purple);
+}
+
+.carousel__name {
+  font-size: clamp(2rem, 7vw, 4.4rem);
+  line-height: 0.95;
+  color: var(--jc-ink);
+}
+
+/* --- controls ------------------------------------------------------------ */
+
+.carousel__controls {
+  margin: clamp(1rem, 3vh, 1.8rem) auto 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(520px, 82vw);
+}
+
+.carousel__arrow {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(34,26,46,0.18);
+  background: #fff;
+  color: var(--jc-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.carousel__arrow:hover { background: var(--jc-purple); color: #fff; border-color: var(--jc-purple); }
+.carousel__arrow:focus-visible { outline: 2px solid var(--jc-purple); outline-offset: 3px; }
+
+.carousel__rail {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6B1F3A, #F0A8BE, #F7CE45, #8A5A3C, #F3E9D2, #F5E2B8);
+  opacity: 0.85;
+}
+
+.carousel__dot {
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--jc-purple);
+  translate: -50% -50%;
+  transition: left 0.5s cubic-bezier(0.22, 0.9, 0.26, 1);
+}
+
+.carousel__hint {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(34,26,46,0.45);
+}
+
+@media (max-width: 640px) {
+  .carousel__stage { perspective: 900px; }
+  .cup { width: clamp(130px, 42vw, 190px); margin-left: calc(clamp(130px, 42vw, 190px) / -2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cup { transition: none; }
+  .carousel__dot { transition: none; }
+}
+
+/* Hero text bed. The opening frame of the burst is a busy backlit palm; the
+   scrim gradient alone doesn't hold type over it. This pool sits under the
+   copy only and reads as lens falloff on the darker frames. */
+.reel--hero .reel__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 56% 44% at 50% 48%,
+              rgba(3,4,5,0.62) 0%, rgba(3,4,5,0.34) 48%, transparent 74%);
+}
+
+.hero { z-index: 2; }
+
+/* Soft-serve, not an egg: a peaked swirl with a shoulder, sitting into the cup. */
+.cup__swirl {
+  left: 16%;
+  right: 16%;
+  height: 60%;
+  border-radius: 50% 50% 30% 30% / 78% 78% 22% 22%;
+}
+
+.cup__swirl::before,
+.cup__swirl::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.14);
+}
+
+.cup__swirl::before { top: 26%; height: 26%; }
+.cup__swirl::after  { top: 52%; height: 30%; left: 2%; right: 2%; }

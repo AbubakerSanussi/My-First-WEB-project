@@ -169,7 +169,7 @@ the base. Two ways to get there, cheapest first.
 **1. Use the mockups that already exist — 0 credits.** Vanilla, strawberry,
 mango, chocolate and banana cups have already been shot. Drop them in
 `site/assets/images/` and uncomment the `src` line on each flavour in
-`chapters.js`. No generation, no code change, and they show the real cup with
+`experience-chapters.js`. No generation, no code change, and they show the real cup with
 the real branding — which no generated image can legitimately do, since the logo
 must never be recreated.
 

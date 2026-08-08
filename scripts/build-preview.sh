@@ -132,10 +132,10 @@ site = os.path.join(root, "site")
 read = lambda p: open(p, encoding="utf-8").read()
 b64  = lambda p: base64.b64encode(open(p, "rb").read()).decode()
 
-html = read(os.path.join(site, "index.html"))
+html = read(os.path.join(site, "experience.html"))
 css  = read(os.path.join(site, "css/jungle-cave.css"))
 js   = read(os.path.join(site, "js/jungle-cave.js"))
-chap = read(os.path.join(site, "js/chapters.js"))
+chap = read(os.path.join(site, "js/experience-chapters.js"))
 lenis= read(os.path.join(site, "js/lenis.min.js"))
 
 # --- fonts: swap the url() refs for data URIs -------------------------------
@@ -167,7 +167,7 @@ html = re.sub(r'<link rel="stylesheet"[^>]*>', "<style>__CSS__</style>", html, c
 html = re.sub(r'<link rel="preload" as="font"[^>]*>\s*', "", html)
 html = re.sub(r'<link rel="preload" as="image"[^>]*>\s*', "", html)
 html = html.replace('<script src="js/lenis.min.js"></script>', "<script>__LENIS__</script>")
-html = html.replace('<script src="js/chapters.js"></script>',
+html = html.replace('<script src="js/experience-chapters.js"></script>',
                     "<script>__ASSETS__</script>\n<script>__CHAPTERS__</script>")
 html = html.replace('<script src="js/jungle-cave.js"></script>', "<script>__ENGINE__</script>")
 

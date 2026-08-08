@@ -14,7 +14,7 @@
    2. Three interchangeable media backends (frame sequence / still with a
       camera move / real video) all present the same drawAt(ctx,w,h,p)
       interface, so a chapter can be upgraded from generated art to real
-      footage without touching the engine. See chapters.js.
+      footage without touching the engine. See experience-chapters.js.
 
    3. Chapters do not cut. In the transition band at the end of a chapter, the
       outgoing and incoming chapters are both rendered and composited through a
@@ -32,7 +32,7 @@
 
   const CHAPTERS = window.JC_CHAPTERS || [];
   if (!CHAPTERS.length) {
-    console.error("[jungle-cave] no chapters — chapters.js must load first");
+    console.error("[jungle-cave] no chapters — the chapter manifest must load first");
     return;
   }
 

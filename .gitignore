@@ -25,3 +25,23 @@ site/assets/brand/*.png
 site/assets/brand/*.jpg
 
 preview/
+
+# ---------------------------------------------------------------------------
+# /generate skill
+# ---------------------------------------------------------------------------
+# API keys. Never commit these.
+.env
+
+# Generated media and its sidecar logs. Same reasoning as above: large, binary,
+# reproducible. Reference artwork in generations/refs/ is your own master
+# material — keep it in your own storage.
+generations/*
+!generations/README.md
+!generations/refs/
+generations/refs/*
+!generations/refs/README.md
+
+# One worked example is committed so the gallery has something to show on a
+# fresh clone. Delete these two lines if you'd rather it were empty.
+!generations/example_amazon_parrot_wall_1786229977.mp4
+!generations/example_amazon_parrot_wall_1786229977.json

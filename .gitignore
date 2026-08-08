@@ -23,3 +23,5 @@ site/assets/video/*.mov
 # want them version-controlled with the site.
 site/assets/brand/*.png
 site/assets/brand/*.jpg
+
+preview/

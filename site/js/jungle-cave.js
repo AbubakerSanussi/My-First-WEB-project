@@ -47,6 +47,12 @@
   const LERP = REDUCED ? 1 : 0.16;
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+  /* Asset resolver hook. By default a path is used as-is. Set window.JC_RESOLVE
+     to remap asset paths — used by the single-file preview build to swap every
+     path for an inlined data: URI, and available if assets ever move to a CDN
+     or bucket without touching the manifest. */
+  const asset = (p) => (typeof window.JC_RESOLVE === "function" ? window.JC_RESOLVE(p) : p);
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
@@ -104,7 +110,7 @@
           img.decoding = "async";
           img.onload = done;
           img.onerror = done; // a missing frame must never stall the sequence
-          img.src = `${this.media.dir}/frame_${String(frameNo).padStart(4, "0")}.jpg`;
+          img.src = asset(`${this.media.dir}/frame_${String(frameNo).padStart(4, "0")}.jpg`);
           this.images[slot] = img;
         });
       });
@@ -175,7 +181,7 @@
         };
         img.onload = done;
         img.onerror = done;
-        img.src = this.media.src;
+        img.src = asset(this.media.src);
       });
       return this.promise;
     }
@@ -214,7 +220,7 @@
 
       this.promise = new Promise((resolve) => {
         const v = document.createElement("video");
-        v.src = this.media.src;
+        v.src = asset(this.media.src);
         v.muted = true;
         v.playsInline = true;
         v.preload = "auto";

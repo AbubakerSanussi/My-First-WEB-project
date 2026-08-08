@@ -538,6 +538,21 @@
   /* The world                                                               */
   /* ---------------------------------------------------------------------- */
 
+  /* A transition can be a piece of real footage rather than a drawn shape:
+     the outgoing chapter hands off to the clip, the clip plays across the
+     seam under scroll, and the incoming chapter takes over. Same scrub
+     technique as a chapter, just short and living between two of them. */
+  class TransitionFootage {
+    constructor(cfg) {
+      this.backend = new FramesBackend(
+        { dir: cfg.dir, count: cfg.count, mobileStride: cfg.mobileStride || 2 }, "#000");
+    }
+    load() { return this.backend.load(); }
+    get ready() { return this.backend.ready; }
+    stateAt(t) { return this.backend.stateAt(t); }
+    drawAt(ctx, w, h, t) { return this.backend.drawAt(ctx, w, h, t); }
+  }
+
   class World {
     constructor() {
       this.canvas = document.getElementById("world");
@@ -547,6 +562,8 @@
         cfg: c,
         el: document.getElementById(`ch-${c.id}`),
         backend: makeBackend(c),
+        footage: c.transition && c.transition.type === "footage"
+          ? new TransitionFootage(c.transition) : null,
         copyNodes: null
       }));
 
@@ -606,6 +623,7 @@
       for (let i = index; i <= index + 2 && i < this.chapters.length; i++) {
         const ch = this.chapters[i];
         if (!ch.backend.started) ch.backend.load();
+        if (ch.footage && !ch.footage.backend.started) ch.footage.load();
       }
     }
 
@@ -625,8 +643,9 @@
 
       // Repaint only when the visible state actually changes.
       const tintKey = window.JC_TINT ? window.JC_TINT.id : "-";
+      const footKey = t >= 0 && ch.footage ? `:f${ch.footage.stateAt(t)}` : "";
       const token = t >= 0
-        ? `${index}:${ch.backend.stateAt(p)}:t${Math.round(t * 240)}:${tintKey}`
+        ? `${index}:${ch.backend.stateAt(p)}:t${Math.round(t * 240)}${footKey}:${tintKey}`
         : `${index}:${ch.backend.stateAt(p)}:${tintKey}`;
       if (token === this.rendered) return;
       this.rendered = token;
@@ -658,6 +677,36 @@
       g.fillStyle = ch.cfg.bg || "#000";
       g.fillRect(0, 0, w, h);
       ch.backend.drawAt(g, w, h, p);
+
+      if (trans.type === "footage" && ch.footage && ch.footage.ready) {
+        /* Three beats across the band: the outgoing chapter dissolves into the
+           clip, the clip runs alone through the middle, the clip dissolves into
+           the incoming chapter. The seam lands inside real footage, so there is
+           never a hard cut between two worlds. */
+        const IN = 0.26, OUT = 0.74;
+        const clipAlpha = t < IN ? t / IN : t > OUT ? (1 - t) / (1 - OUT) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = clamp(clipAlpha, 0, 1);
+        /* Grade the clip into the film. Source footage is graded for its own
+           context — the macaw shot is a near-white sky — and dropped in raw it
+           blows out the frame and takes the white copy with it. Pulling it
+           down keeps every transition inside the same dark, saturated world
+           the chapters live in. */
+        ctx.filter = (trans.grade || "brightness(0.6) contrast(1.1) saturate(0.95)");
+        ch.footage.drawAt(ctx, w, h, t);
+        ctx.filter = "none";
+        ctx.restore();
+
+        // outgoing chapter fades out under the first beat
+        if (t < IN) {
+          ctx.save();
+          ctx.globalAlpha = clamp(1 - t / IN, 0, 1);
+          ctx.drawImage(this.buf, 0, 0);
+          ctx.restore();
+        }
+        return;
+      }
 
       const fn = TRANSITIONS[trans.type] || TRANSITIONS.mist;
       fn(ctx, this.buf, w, h, t);

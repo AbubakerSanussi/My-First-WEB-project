@@ -28,7 +28,7 @@ mkdir -p "$WORK/images" "$WORK/frames" "$(dirname "$OUT")"
 
 W=1440; H=810          # preview still size
 FW=960; FH=540         # preview frame size
-FRAMES=60              # frames per scrubbed chapter (site uses 180)
+FRAMES=48              # frames per scrubbed chapter (site uses 180)
 
 # Each chapter's actual colour story: ground -> mid -> light
 # name|c0|c1|c2|vignette|label
@@ -79,7 +79,7 @@ real_seq() { # real_seq <dir> -> 0 if real frames were used
     local pick=$(( 1 + i * (n - 1) / (FRAMES - 1) ))
     "$FFMPEG" -hide_banner -loglevel error -y \
       -i "$src/frame_$(printf '%04d' "$pick").jpg" \
-      -vf "scale=${FW}:-2:flags=lanczos" -q:v 7 \
+      -vf "scale=${FW}:-2:flags=lanczos" -q:v 9 \
       "$d/frame_$(printf '%04d' "$out").jpg"
     out=$((out + 1))
   done
@@ -99,10 +99,25 @@ seq_for() { # seq_for <dir> <c0> <c1> <c2> <label>
     -q:v 7 -start_number 1 "$d/frame_%04d.jpg"
   printf "  %-22s %s frames  (placeholder)\n" "$1" "$(find "$d" -name '*.jpg' | wc -l | tr -d ' ')"
 }
+seq_for "ch01-aerial-canopy"  "0x02060a" "0x0b2a16" "0x2f6b33" "I · OVER THE CANOPY"
+seq_for "ch02-gorge-flight"   "0x02080b" "0x0d2e1a" "0x1f7a4d" "II · INTO THE GORGE"
 seq_for "ch03-acai-burst"     "0x080312" "0x3d1170" "0x9d4edd" "III · THE BERRY BURSTS"
 seq_for "ch04-waterfall-cave" "0x02090e" "0x14485e" "0x9fd0e0" "IV · THROUGH THE WATERFALL"
 seq_for "ch06-store-reveal"   "0x0a0603" "0x4a2c10" "0xF7C08A" "VI · THE STORE REVEALS"
 seq_for "ch09-cup-turntable"  "0x08040e" "0x3d1170" "0x9d4edd" "IX · THE CUP"
+
+echo
+echo "==> transition footage (whole sequences, they are short)"
+for tr in "$ROOT"/site/assets/frames/tr-*/; do
+  [ -d "$tr" ] || continue
+  name="$(basename "$tr")"
+  d="$WORK/frames/$name"; mkdir -p "$d"
+  for f in "$tr"frame_*.jpg; do
+    "$FFMPEG" -hide_banner -loglevel error -y -i "$f" \
+      -vf "scale=${FW}:-2:flags=lanczos" -q:v 9 "$d/$(basename "$f")"
+  done
+  printf '  %-22s %s frames\n' "$name" "$(find "$d" -name '*.jpg' | wc -l | tr -d ' ')"
+done
 
 echo
 echo "==> inlining into a single file"
@@ -126,7 +141,12 @@ for f in os.listdir(os.path.join(site, "assets/fonts")):
     css = css.replace(f'url("../assets/fonts/{f}")', f'url("{uri}")')
 
 # --- preview frame count differs from the site manifest ---------------------
-chap = re.sub(r"count:\s*\d+", f"count: {frames}", chap)
+# Chapter sequences are resampled to `frames`; transition footage is inlined
+# whole (48) and must keep its own count, or its tail would freeze on frames
+# that were never inlined. Chapter counts are always >= 100, transitions < 100.
+chap = re.sub(r"count:\s*(\d+)",
+              lambda m: f"count: {frames}" if int(m.group(1)) >= 100 else m.group(0),
+              chap)
 
 # --- asset map: every path the engine can ask for -> data URI ---------------
 assets = {}

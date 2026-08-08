@@ -68,15 +68,15 @@ window.JC_CHAPTERS = [
     scrollVh: 460,
     bg: "#030705",
     media: {
-      kind: "still",
-      src: "assets/images/01-rainforest-dawn.png",
-      move: "push-in",
-      /* How far the camera travels over the chapter (1 = no move). */
-      scale: [1.0, 1.22]
+      /* REAL FOOTAGE — aerial drone over misted Amazon canopy. */
+      kind: "frames",
+      dir: "assets/frames/ch01-aerial-canopy",
+      count: 180,
+      mobileStride: 3
     },
-    swapHint: "assets/video/rainforest.mp4 — your drone or handheld rainforest footage",
-    /* How this chapter becomes the next one. */
-    transition: { type: "droplet", band: 0.16 },
+    swapHint: "assets/video/ch01-aerial-canopy.mp4 — swap for your own drone footage",
+    /* Parrots erupt off the clay wall and carry you deeper. Real footage. */
+    transition: { type: "footage", dir: "assets/frames/tr-parrots", count: 48, band: 0.17 },
     copy: [
       {
         in: 0.06, out: 0.34,
@@ -85,7 +85,7 @@ window.JC_CHAPTERS = [
         body: "Ten million years of rain, root and canopy. Everything in the cup starts here."
       },
       {
-        in: 0.46, out: 0.86,
+        in: 0.44, out: 0.78,
         heading: "Follow the water",
         body: "It knows the way in."
       }
@@ -100,13 +100,20 @@ window.JC_CHAPTERS = [
     scrollVh: 420,
     bg: "#040a06",
     media: {
-      kind: "still",
-      src: "assets/images/02-deep-jungle.png",
-      move: "drift-left",
-      scale: [1.16, 1.02]
+      /* REAL FOOTAGE — FPV flight down a mossy waterfall gorge. */
+      kind: "frames",
+      dir: "assets/frames/ch02-gorge-flight",
+      count: 180,
+      mobileStride: 3
     },
-    swapHint: "assets/video/jungle-travel.mp4 — camera moving through dense jungle",
-    transition: { type: "leaf", band: 0.15 },
+    swapHint: "assets/video/ch02-gorge-flight.mp4 — swap for your own jungle travel footage",
+    /* The macaws the copy promises, actually on screen. Real footage. */
+    transition: {
+      type: "footage", dir: "assets/frames/tr-macaws", count: 48, band: 0.18,
+      /* This clip is a pale dusk sky — it needs pulling down harder than the
+         default so the macaws read as silhouettes inside the film's grade. */
+      grade: "brightness(0.5) contrast(1.2) saturate(0.9)"
+    },
     copy: [
       {
         in: 0.08, out: 0.40,
@@ -115,7 +122,7 @@ window.JC_CHAPTERS = [
         body: "Past the buttress roots. Under the vines. The canopy closes overhead and the air turns green."
       },
       {
-        in: 0.54, out: 0.90,
+        in: 0.50, out: 0.76,
         heading: "Something moves ahead",
         body: "A macaw breaks from the branches and the camera follows."
       }
@@ -172,7 +179,9 @@ window.JC_CHAPTERS = [
       mobileStride: 3
     },
     swapHint: "assets/video/waterfall.mp4 — real waterfall / water footage",
-    transition: { type: "water", band: 0.20 },
+    /* Drone dive down the gorge, ending with spray across the lens — the
+       plunge that drops you at the cave mouth. Real footage. */
+    transition: { type: "footage", dir: "assets/frames/tr-dive", count: 48, band: 0.20 },
     copy: [
       {
         in: 0.06, out: 0.30,
@@ -185,7 +194,7 @@ window.JC_CHAPTERS = [
         heading: "Straight through"
       },
       {
-        in: 0.76, out: 0.97,
+        in: 0.70, out: 0.76,
         heading: "Something is\nbehind the water",
         body: "The droplets clear. The rock opens."
       }

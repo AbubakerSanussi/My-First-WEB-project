@@ -386,17 +386,36 @@ window.JC_CHAPTERS = [
     swapHint: "Replace the three assets/images/cup-*.png with studio shots of the real cup",
     transition: { type: "droplet", band: 0.14 },
     brandPresence: 1,
-    /* Drives the switcher. `hue` is degrees of rotation from the base açaí
-       purple; `sat`/`bri` trim saturation and lift so each reads true.
-       Once a real per-flavour turntable exists, drop the tint and point each
-       flavour at its own frame directory instead. */
+    /* THE FLAVOUR SWITCHER
+       
+       Each flavour renders one of two ways, and the engine prefers the first:
+       
+       1. ITS OWN ARTWORK — add `stages: [...]` (three plates, same build as the
+          base chapter) or `src: "..."` (one plate). Real photography of the
+          real product always wins: it shows the actual colour, the actual
+          toppings, the actual cup.
+       
+       2. A TINT of the base plates — `hue`/`sat`/`bri`, used only while a
+          flavour has no artwork of its own. Cheap and instant, but a hue
+          rotation shifts the whole frame, including whatever sits behind the
+          cup, so it is a stand-in and not the destination.
+       
+       The five cup mockups already shot (vanilla, strawberry, mango,
+       chocolate, banana) are exactly what slot 1 wants. Drop them in
+       assets/images/ and uncomment the `src` lines below — no code change,
+       no generation. */
     flavourSwitcher: [
       { id: "acai",       name: "Açaí",       swatch: "#5B1E99", hue: 0,    sat: 1,    bri: 1 },
-      { id: "strawberry", name: "Strawberry", swatch: "#F0A8BE", hue: 62,   sat: 0.78, bri: 1.24 },
-      { id: "mango",      name: "Mango",      swatch: "#F7CE45", hue: 128,  sat: 1.05, bri: 1.32 },
-      { id: "chocolate",  name: "Chocolate",  swatch: "#8A5A3C", hue: 108,  sat: 0.55, bri: 0.94 },
-      { id: "vanilla",    name: "Vanilla",    swatch: "#F3E9D2", hue: 96,   sat: 0.34, bri: 1.34 },
-      { id: "banana",     name: "Banana",     swatch: "#F5E2B8", hue: 112,  sat: 0.46, bri: 1.3 }
+      { id: "strawberry", name: "Strawberry", swatch: "#F0A8BE", hue: 62,   sat: 0.78, bri: 1.24
+        /* , src: "assets/images/cup-strawberry.png" */ },
+      { id: "mango",      name: "Mango",      swatch: "#F7CE45", hue: 128,  sat: 1.05, bri: 1.32
+        /* , src: "assets/images/cup-mango.png" */ },
+      { id: "chocolate",  name: "Chocolate",  swatch: "#8A5A3C", hue: 108,  sat: 0.55, bri: 0.94
+        /* , src: "assets/images/cup-chocolate.png" */ },
+      { id: "vanilla",    name: "Vanilla",    swatch: "#F3E9D2", hue: 96,   sat: 0.34, bri: 1.34
+        /* , src: "assets/images/cup-vanilla.png" */ },
+      { id: "banana",     name: "Banana",     swatch: "#F5E2B8", hue: 112,  sat: 0.46, bri: 1.3
+        /* , src: "assets/images/cup-banana.png" */ }
     ],
     copy: [
       {

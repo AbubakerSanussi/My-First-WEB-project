@@ -65,6 +65,12 @@
      the same trick the scroll-cinematic skill uses for product variants. */
   window.JC_TINT = null;
 
+  /* The active flavour id, set by the switcher. When a flavour ships its own
+     artwork the engine renders that instead of tinting the base — real
+     photography of the real product always beats a hue rotation, which shifts
+     the whole frame including whatever is behind the cup. */
+  window.JC_FLAVOUR = null;
+
   function tintFilter() {
     const t = window.JC_TINT;
     if (!t) return "none";
@@ -649,6 +655,9 @@
         backend: makeBackend(c),
         footage: c.transition && c.transition.type === "footage"
           ? new TransitionFootage(c.transition) : null,
+        /* id -> backend, for flavours that supply their own plates. Built
+           lazily: a flavour nobody selects is never downloaded. */
+        variants: {},
         copyNodes: null
       }));
 
@@ -703,6 +712,28 @@
       return { index: 0, p: 0 };
     }
 
+    /* The base backend, or the active flavour's own artwork if it has any. */
+    backendFor(ch) {
+      const id = window.JC_FLAVOUR;
+      if (!id || !ch.cfg.flavourSwitcher) return ch.backend;
+
+      const f = ch.cfg.flavourSwitcher.find((x) => x.id === id);
+      if (!f || (!f.stages && !f.src)) return ch.backend;   // fall back to tint
+
+      if (!ch.variants[id]) {
+        const base = ch.cfg.media;
+        ch.variants[id] = makeBackend({
+          bg: ch.cfg.bg,
+          media: f.stages
+            ? { kind: "stages", stages: f.stages, mix: base.mix }
+            : { kind: "still", src: f.src, move: base.move, scale: base.scale }
+        });
+        ch.variants[id].load();
+      }
+      // until it has decoded, keep showing the tinted base rather than nothing
+      return ch.variants[id].ready ? ch.variants[id] : ch.backend;
+    }
+
     /* Load the current chapter and look ahead so nothing pops in late. */
     ensureLoaded(index) {
       for (let i = index; i <= index + 2 && i < this.chapters.length; i++) {
@@ -718,6 +749,7 @@
       this.ensureLoaded(index);
 
       const ch = this.chapters[index];
+      const chBackend = this.backendFor(ch);
       const next = this.chapters[index + 1];
       const trans = ch.cfg.transition;
       const band = trans && next ? trans.band || 0.16 : 0;
@@ -727,11 +759,11 @@
       if (band > 0 && p > 1 - band) t = clamp((p - (1 - band)) / band, 0, 1);
 
       // Repaint only when the visible state actually changes.
-      const tintKey = window.JC_TINT ? window.JC_TINT.id : "-";
+      const tintKey = window.JC_FLAVOUR || (window.JC_TINT ? window.JC_TINT.id : "-");
       const footKey = t >= 0 && ch.footage ? `:f${ch.footage.stateAt(t)}` : "";
       const token = t >= 0
-        ? `${index}:${ch.backend.stateAt(p)}:t${Math.round(t * 240)}${footKey}:${tintKey}`
-        : `${index}:${ch.backend.stateAt(p)}:${tintKey}`;
+        ? `${index}:${chBackend.stateAt(p)}:t${Math.round(t * 240)}${footKey}:${tintKey}`
+        : `${index}:${chBackend.stateAt(p)}:${tintKey}`;
       if (token === this.rendered) return;
       this.rendered = token;
 
@@ -742,7 +774,7 @@
       if (t < 0) {
         ctx.fillStyle = ch.cfg.bg || "#000";
         ctx.fillRect(0, 0, w, h);
-        ch.backend.drawAt(ctx, w, h, p);
+        chBackend.drawAt(ctx, w, h, p);
         return;
       }
 
@@ -761,7 +793,7 @@
       g.globalCompositeOperation = "source-over";
       g.fillStyle = ch.cfg.bg || "#000";
       g.fillRect(0, 0, w, h);
-      ch.backend.drawAt(g, w, h, p);
+      chBackend.drawAt(g, w, h, p);
 
       if (trans.type === "footage" && ch.footage && ch.footage.ready) {
         /* Three beats across the band: the outgoing chapter dissolves into the

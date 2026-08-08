@@ -299,6 +299,9 @@
     const pick = (btn) => {
       chips.forEach((c) => c.setAttribute("aria-checked", String(c === btn)));
       const d = btn.dataset;
+      /* Both are published: the engine prefers a flavour's own artwork when it
+         has any, and falls back to tinting the base when it doesn't. */
+      window.JC_FLAVOUR = d.flavour;
       window.JC_TINT = d.flavour === "acai" ? null : {
         id: d.flavour,
         hue: parseFloat(d.hue),

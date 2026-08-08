@@ -161,6 +161,55 @@ for the logo to land on. No cuts, no text.
 
 ---
 
+## Per-flavour cup art
+
+The switcher can render each flavour from its own artwork instead of hue-shifting
+the base. Two ways to get there, cheapest first.
+
+**1. Use the mockups that already exist — 0 credits.** Vanilla, strawberry,
+mango, chocolate and banana cups have already been shot. Drop them in
+`site/assets/images/` and uncomment the `src` line on each flavour in
+`chapters.js`. No generation, no code change, and they show the real cup with
+the real branding — which no generated image can legitimately do, since the logo
+must never be recreated.
+
+```
+site/assets/images/cup-strawberry.png
+site/assets/images/cup-mango.png
+site/assets/images/cup-chocolate.png
+site/assets/images/cup-vanilla.png
+site/assets/images/cup-banana.png
+```
+
+**2. Generate dimensional plates — 2 credits each, 12 for all six.** Only worth
+it if you want the studio look the açaí cup has (dark stone, violet rim light,
+cold mist) rather than the white-background mockups. One prompt, swapped per
+flavour:
+
+> Premium product photograph of a plain white paper frozen-yogurt cup,
+> completely blank and unbranded, filled with a thick swirl of **{FLAVOUR}**
+> frozen yoghurt — *vanilla, cream-white · strawberry, soft pink · mango, deep
+> golden yellow · chocolate, rich cocoa brown · banana, pale butter yellow ·
+> açaí, deep purple-black*. Cup centred on polished dark wet stone inside a
+> cave, warm key light from the upper left, violet rim light from behind, cold
+> mist drifting low, condensation beading on the cup, matching fresh fruit
+> scattered at shallow focus in the dark background. Deep black background
+> falling off so the cup floats. Macro lens, centred, generous space around the
+> cup. Photorealistic premium food advertising, ultra sharp, 8k. The cup must be
+> completely plain white with absolutely no text, lettering, logo, branding or
+> graphics of any kind.
+
+Keep the framing identical across all six — same distance, same eye level, same
+lighting — or switching flavours will jump instead of cut cleanly.
+
+**On "3D":** `generate_3d` turns an image into a GLB mesh, which is a different
+thing — a real-time model needing Three.js and a loader, and a departure from
+the frame-scrub technique the whole site is built on. The dimensional look here
+comes from lighting and a turntable, not from geometry. Say the word if you
+actually want a live 3D model on the page and I will scope it properly.
+
+---
+
 ## Optional regenerations (I–IV)
 
 Chapters I–IV currently run real footage you supplied, which is the strongest

@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Jungle Cave — Açaí • Frozen Yogurt • Smoothies • Juice</title>
-<meta name="description" content="A hidden world where nature, food and modern design exist inside the cave. Açaí, frozen yogurt, smoothies and cold-pressed juice." />
+<title>Jungle Cave — Self-Serve Açaí &amp; Frozen Yoghurt | Onehunga, Auckland</title>
+<meta name="description" content="Jungle Cave is a self-serve açaí and frozen yoghurt bar opening 2026 at 157A Onehunga Mall, Auckland. Fill your cup, hit the topping wall, pay by weight." />
 <meta name="theme-color" content="#030405" />
+<link rel="canonical" href="https://junglecave.co.nz/" />
 
 <meta property="og:title" content="Jungle Cave" />
-<meta property="og:description" content="A hidden world where nature, food and modern design exist inside the cave." />
+<meta property="og:description" content="Self-serve açaí and frozen yoghurt, hidden inside the cave. Opening 2026 — Onehunga, Auckland." />
 <meta property="og:type" content="website" />
 <!-- og:image — add once assets/brand/og-image.jpg exists. -->
 
@@ -35,8 +36,8 @@
   <div class="loader__inner">
     <!-- Official primary logo is injected here when JC_BRAND.primary is set. -->
     <div class="brand-slot" data-brand="primary" data-fallback="loader"></div>
-    <div class="loader__mark">JUNGLE CAVE</div>
-    <div class="loader__sub">Açaí • Frozen Yogurt • Smoothies • Juice</div>
+    <div class="loader__mark">Jungle<span class="script">Cave</span></div>
+    <div class="loader__sub">Açaí Bowls • Smoothies • Energy</div>
     <div class="loader__track"><div id="loader-bar"></div></div>
     <div class="loader__pct"><span id="loader-pct">00</span></div>
   </div>
@@ -55,13 +56,13 @@
 <nav class="nav">
   <a class="nav__brand" href="#top">
     <span class="brand-slot" data-brand="primary" data-fallback="nav"></span>
-    <span class="brand-word">JUNGLE CAVE</span>
+    <span class="brand-word">Jungle<span class="script">Cave</span></span>
   </a>
   <div class="nav__links">
-    <a href="#ch-acai">The Fruit</a>
     <a href="#ch-discover">The Cave</a>
     <a href="#ch-products">Menu</a>
-    <a href="#outro">Visit</a>
+    <a href="#how">How it works</a>
+    <a href="#visit" class="nav-cta">Visit us</a>
   </div>
 </nav>
 
@@ -84,35 +85,90 @@
 <!-- ======================================================================= -->
 <section class="outro" id="outro">
   <div class="wrap">
-    <h2 data-reveal>Come and find it</h2>
-    <p class="outro__lead" data-reveal data-reveal-delay="0.1">
-      Açaí, frozen yogurt, smoothies and cold-pressed juice — served inside the mountain.
-      Everything blended to order, nothing from concentrate.
-    </p>
 
-    <div class="actions" data-reveal data-reveal-delay="0.2">
-      <a class="btn btn--primary" href="#top">See the menu</a>
-      <a class="btn btn--ghost" href="#ch-discover">Find the cave</a>
+    <!-- HOW IT WORKS — the whole business model in three steps -->
+    <div id="how">
+      <p class="sec-eyebrow" data-reveal>How it works</p>
+      <h2 data-reveal>Fill your cup, <span class="script">your way</span></h2>
+      <p class="outro__lead" data-reveal data-reveal-delay="0.08">
+        No set menu, no waiting on a blender line. You build it — we just weigh it at the end.
+      </p>
+
+      <ol class="steps">
+        <li class="step" data-reveal data-reveal-delay="0.05">
+          <span class="step__n">1</span>
+          <h3>Choose your flavour</h3>
+          <p>Fill your cup with as little or as much premium frozen yoghurt or thick-blended açaí as you like.</p>
+        </li>
+        <li class="step" data-reveal data-reveal-delay="0.13">
+          <span class="step__n">2</span>
+          <h3>Add your toppings</h3>
+          <p>Fresh fruit, sauces on tap and crunchy bites — mix and match from the topping wall.</p>
+        </li>
+        <li class="step" data-reveal data-reveal-delay="0.21">
+          <span class="step__n">3</span>
+          <h3>Weigh, pay, enjoy</h3>
+          <p>Place your cup on the scale, pay at the counter, and it's all yours. One price per 100g.</p>
+        </li>
+      </ol>
     </div>
 
-    <div class="facts">
-      <div data-reveal>
-        <div class="fact__k">4</div>
-        <div class="fact__v">Ways to start</div>
+    <!-- THE GOOD STUFF -->
+    <div class="badges-block">
+      <p class="sec-eyebrow" data-reveal>The good stuff</p>
+      <h2 data-reveal>Feel-good, <span class="script">every day</span></h2>
+      <ul class="badges">
+        <li data-reveal>NZ owned &amp; operated</li>
+        <li data-reveal data-reveal-delay="0.04">Made fresh daily</li>
+        <li data-reveal data-reveal-delay="0.08">Fresh seasonal fruit <small>cut daily</small></li>
+        <li data-reveal data-reveal-delay="0.12">100% organic açaí</li>
+        <li data-reveal data-reveal-delay="0.16">Vegan &amp; dairy-free <small>options</small></li>
+        <li data-reveal data-reveal-delay="0.20">Gluten-free <small>options</small></li>
+        <li data-reveal data-reveal-delay="0.24">Low fat &amp; creamy</li>
+        <li data-reveal data-reveal-delay="0.28">100% customisable</li>
+      </ul>
+    </div>
+
+    <!-- VISIT -->
+    <div class="visit" id="visit">
+      <div>
+        <p class="sec-eyebrow" data-reveal>Find the cave</p>
+        <h2 data-reveal>Onehunga, <span class="script">Auckland</span></h2>
+        <p class="outro__lead" data-reveal data-reveal-delay="0.08">
+          We're building out the cave now — greenery, purple neon and a very long topping wall.
+          Follow along and be there for opening week.
+        </p>
+        <div class="actions" data-reveal data-reveal-delay="0.16">
+          <a class="btn btn--primary" href="https://maps.google.com/?q=157A+Onehunga+Mall,+Onehunga,+Auckland" rel="noopener">Open in Maps ↗</a>
+          <a class="btn btn--ghost" href="https://instagram.com/junglecave" rel="noopener">@junglecave ↗</a>
+        </div>
       </div>
-      <div data-reveal data-reveal-delay="0.08">
-        <div class="fact__k">5</div>
-        <div class="fact__v">Soft-serve flavours</div>
-      </div>
-      <div data-reveal data-reveal-delay="0.16">
-        <div class="fact__k">0</div>
-        <div class="fact__v">From concentrate</div>
+
+      <dl class="loc" data-reveal data-reveal-delay="0.1">
+        <div><dt>Address</dt><dd>157A Onehunga Mall<small>Onehunga, Auckland</small></dd></div>
+        <div><dt>Opening</dt><dd>2026<small>Exact date announced on Instagram</small></dd></div>
+        <div><dt>Parking</dt><dd>2 parks at the rear<small>Plus street parking on the Mall</small></dd></div>
+        <div><dt>Hours</dt><dd>Coming soon<small>Open late for the after-dinner crowd</small></dd></div>
+      </dl>
+    </div>
+
+    <!-- SAY HELLO -->
+    <div class="hello">
+      <p class="sec-eyebrow" data-reveal>Get in touch</p>
+      <h2 data-reveal>Say <span class="script">hello</span></h2>
+      <p class="outro__lead" data-reveal data-reveal-delay="0.08">
+        Questions, supplier enquiries, or just keen for opening day? We'd love to hear from you.
+      </p>
+      <div class="actions" data-reveal data-reveal-delay="0.16">
+        <a class="btn btn--primary" href="mailto:hello@junglecave.co.nz">Email us</a>
+        <a class="btn btn--ghost" href="https://instagram.com/junglecave" rel="noopener">Follow on Instagram ↗</a>
       </div>
     </div>
 
     <footer class="footer">
-      <span>© <span id="year"></span> Jungle Cave</span>
-      <span>Açaí • Frozen Yogurt • Smoothies • Juice</span>
+      <span class="footer__mark">Jungle<span class="script">Cave</span></span>
+      <span>Açaí Bowls • Smoothies • Energy</span>
+      <span>© <span id="year"></span> Sansussi Holdings Limited · 157A Onehunga Mall, Auckland</span>
     </footer>
   </div>
 </section>
@@ -132,7 +188,9 @@
 
   for (const ch of window.JC_CHAPTERS) {
     const sec = document.createElement("section");
-    sec.className = "chapter";
+    // Chapters carrying a panel (menu cards / flavour chips) anchor their copy
+    // to the upper third, so the headline never lands on top of the panel.
+    sec.className = "chapter" + ((ch.products || ch.flavourSwitcher) ? " chapter--panelled" : "");
     sec.id = `ch-${ch.id}`;
     sec.style.height = `${ch.scrollVh}vh`;
     sec.setAttribute("aria-label", `Chapter ${ch.number} — ${ch.title}`);
@@ -150,7 +208,8 @@
        soft-serve range as colour swatches. */
     if (ch.products) {
       const cards = ch.products.map((p, i) => `
-        <article class="product" data-reveal data-reveal-delay="${i * 0.08}">
+        <article class="product${p.feature ? " product--feature" : ""}" data-reveal data-reveal-delay="${i * 0.08}">
+          ${p.kicker ? `<p class="product__kicker">${esc(p.kicker)}</p>` : ""}
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.note)}</p>
         </article>`).join("");
@@ -167,6 +226,23 @@
         </div>`;
     }
 
+    /* Flavour switcher — recolours the turntable live. */
+    if (ch.flavourSwitcher) {
+      const chips = ch.flavourSwitcher.map((f, i) => `
+        <button class="flav" type="button" role="radio"
+                aria-checked="${i === 0 ? "true" : "false"}"
+                data-flavour="${esc(f.id)}" data-hue="${f.hue}"
+                data-sat="${f.sat}" data-bri="${f.bri}">
+          <span class="flav__dot" style="--sw:${f.swatch}"></span>
+          <span class="flav__name">${esc(f.name)}</span>
+        </button>`).join("");
+      extra = `
+        <div class="switcher">
+          <p class="switcher__label">Pick a flavour</p>
+          <div class="switcher__row" role="radiogroup" aria-label="Flavour">${chips}</div>
+        </div>`;
+    }
+
     /* Final chapter — the logo lands on the blank stone slab. */
     if (ch.logoMoment) {
       extra = `
@@ -174,8 +250,8 @@
           <div class="logo-moment__inner" data-reveal>
             <div class="brand-slot" data-brand="circleNeon" data-fallback="moment"></div>
             <div class="logo-fallback">
-              JUNGLE CAVE
-              <small>Açaí • Frozen Yogurt • Smoothies • Juice</small>
+              Jungle<span class="script">Cave</span>
+              <small>Açaí Bowls • Smoothies • Energy</small>
             </div>
           </div>
         </div>`;
@@ -206,6 +282,38 @@
       if (sib) sib.remove();
     };
     img.onerror = () => console.warn("[jungle-cave] brand asset missing:", src);
+  }
+
+  /* ------------------------------------------------------------------------
+     Flavour switcher. Sets window.JC_TINT, which the engine folds into its
+     repaint token — so changing flavour repaints the turntable immediately at
+     whatever frame the scroll is currently on.
+     ---------------------------------------------------------------------- */
+  const chips = document.querySelectorAll(".flav");
+  if (chips.length) {
+    const pick = (btn) => {
+      chips.forEach((c) => c.setAttribute("aria-checked", String(c === btn)));
+      const d = btn.dataset;
+      window.JC_TINT = d.flavour === "acai" ? null : {
+        id: d.flavour,
+        hue: parseFloat(d.hue),
+        sat: parseFloat(d.sat),
+        bri: parseFloat(d.bri)
+      };
+      document.documentElement.style.setProperty("--flavour",
+        btn.querySelector(".flav__dot").style.getPropertyValue("--sw"));
+    };
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => pick(btn));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const list = [...chips];
+        const next = list[(list.indexOf(btn) + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+        next.focus();
+        pick(next);
+      });
+    });
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();

@@ -43,6 +43,7 @@ CH="
 08-products|0x0a0414|0x4a1470|0xE879F9|0.8|VIII · PRODUCTS
 09-seating|0x050a06|0x1d3a1c|0x86a05a|0.9|IX · THE EXPERIENCE
 10-cave-opening|0x0d0903|0x4d3308|0xf5c069|0.8|X · FINAL REVEAL
+11-acai-cup|0x08040e|0x2d0f52|0x9d4edd|0.8|IX · THE CUP
 "
 
 echo "==> preview stills (${W}x${H})"
@@ -101,6 +102,7 @@ seq_for() { # seq_for <dir> <c0> <c1> <c2> <label>
 seq_for "ch03-acai-burst"     "0x080312" "0x3d1170" "0x9d4edd" "III · THE BERRY BURSTS"
 seq_for "ch04-waterfall-cave" "0x02090e" "0x14485e" "0x9fd0e0" "IV · THROUGH THE WATERFALL"
 seq_for "ch06-store-reveal"   "0x0a0603" "0x4a2c10" "0xF7C08A" "VI · THE STORE REVEALS"
+seq_for "ch09-cup-turntable"  "0x08040e" "0x3d1170" "0x9d4edd" "IX · THE CUP"
 
 echo
 echo "==> inlining into a single file"

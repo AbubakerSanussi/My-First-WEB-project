@@ -25,6 +25,8 @@ FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 [ -f "$FONT" ] || FONT="$(fc-list : file | head -1 | cut -d: -f1)"
 
 mkdir -p "$IMG" "$FRM"
+# Marks the stills directory as placeholder-generated; fetch-assets.sh clears it.
+touch "$IMG/.placeholders"
 
 # chapter | hue A | hue B | label
 CHAPTERS="
@@ -38,11 +40,16 @@ CHAPTERS="
 08-products|0x140726|0xE879F9|VIII  PRODUCTS
 09-seating|0x0d1409|0x4b7a3a|IX  THE EXPERIENCE
 10-cave-opening|0x1a1206|0xf5c069|X  FINAL REVEAL
+11-acai-cup|0x08040e|0x7A2CC8|IX  THE CUP
 "
 
 echo "==> chapter stills"
 printf '%s\n' "$CHAPTERS" | while IFS='|' read -r name a b label; do
   [ -n "${name:-}" ] || continue
+  # Same rule for stills: a real download is never overwritten.
+  if [ -f "$IMG/$name.png" ] && [ ! -f "$IMG/.placeholders" ]; then
+    printf '  %-24s SKIPPED — already present\n' "$name"; continue
+  fi
   "$FFMPEG" -hide_banner -loglevel error -y \
     -f lavfi -i "gradients=s=1920x1080:c0=$a:c1=$b:x0=200:y0=120:x1=1720:y1=960:d=1" \
     -frames:v 1 \
@@ -58,6 +65,13 @@ echo
 echo "==> frame sequences (180 each)"
 make_seq() { # make_seq <dir> <hueA> <hueB> <label>
   local dir="$FRM/$1" a="$2" b="$3" label="$4"
+  # NEVER clobber real footage. A sequence with frames but no .placeholder
+  # marker was produced by fetch-assets.sh (or extracted by hand) and is real.
+  if [ -d "$dir" ] && [ ! -f "$dir/.placeholder" ] && \
+     [ "$(find "$dir" -maxdepth 1 -name 'frame_*.jpg' | wc -l | tr -d ' ')" -gt 0 ]; then
+    printf '  %-24s SKIPPED — real footage already here\n' "$1"
+    return 0
+  fi
   rm -rf "$dir"; mkdir -p "$dir"
   "$FFMPEG" -hide_banner -loglevel error -y \
     -f lavfi -i "gradients=s=1280x720:c0=$a:c1=$b:speed=0.06:d=6:r=30" \
@@ -73,6 +87,7 @@ make_seq() { # make_seq <dir> <hueA> <hueB> <label>
 make_seq "ch03-acai-burst"     "0x160726" "0x6D28D9" "III  ACAI BURST"
 make_seq "ch04-waterfall-cave" "0x061318" "0x74a9bd" "IV  THROUGH THE WATERFALL"
 make_seq "ch06-store-reveal"   "0x140c06" "0xF0A85C" "VI  STORE REVEAL"
+make_seq "ch09-cup-turntable"  "0x08040e" "0x7A2CC8" "IX  CUP TURNTABLE"
 
 echo
 echo "Done. Real assets: bash scripts/fetch-assets.sh"

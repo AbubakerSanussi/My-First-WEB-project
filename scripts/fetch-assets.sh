@@ -56,6 +56,8 @@ get "$CDN/hf_20260808_074029_f9a77839-fc47-460b-88c1-5fe15a1b158f.png" "$IMG/07-
 get "$CDN/hf_20260808_074030_d36193b3-9f87-4ece-9a0a-4c92415793dd.png" "$IMG/08-products.png"
 get "$CDN/hf_20260808_074155_2347a15e-efae-4fbc-a047-a620227c3cea.png" "$IMG/09-seating.png"
 get "$CDN/hf_20260808_074029_17d12025-a3eb-4c38-a451-82cead82cf28.png" "$IMG/10-cave-opening.png"
+# ch09 cup turntable start frame  job 2d160410-52ea-4cbb-9a03-03fa3178845f
+get "$CDN/hf_20260808_092149_2d160410-52ea-4cbb-9a03-03fa3178845f.png" "$IMG/11-acai-cup.png"
 
 echo
 echo "==> cinematic clips (seedance_2_0, 720p, 6s)"
@@ -73,6 +75,8 @@ if [ "$fail" -gt 0 ]; then
   exit 1
 fi
 
+rm -f "$IMG/.placeholders"   # these are real now
+
 echo
 echo "==> ensuring ffmpeg"
 bash "$SKILL/ensure-ffmpeg.sh" >/dev/null
@@ -82,9 +86,11 @@ echo "==> extracting + compressing frame sequences"
 for pair in \
   "ch03-acai-burst" \
   "ch04-waterfall-cave" \
-  "ch06-store-reveal"
+  "ch06-store-reveal" \
+  "ch09-cup-turntable"
 do
   echo "--- $pair"
+  [ -f "$VID/$pair.mp4" ] || { echo "    (no $pair.mp4 yet — skipping)"; continue; }
   bash "$SKILL/extract-frames.sh" "$VID/$pair.mp4" "$FRM/$pair" 180 >/dev/null
   bash "$SKILL/compress-frames.sh" "$FRM/$pair" 1600 88
   rm -f "$FRM/$pair/.placeholder"   # these are real now

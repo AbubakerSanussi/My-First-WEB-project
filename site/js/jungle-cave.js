@@ -60,6 +60,17 @@
   /* Cover-fit helper — every backend draws through this so framing matches   */
   /* ---------------------------------------------------------------------- */
 
+  /* Active flavour tint, set by the flavour switcher. One generated turntable
+     is hue-shifted into every colourway rather than generating five clips —
+     the same trick the scroll-cinematic skill uses for product variants. */
+  window.JC_TINT = null;
+
+  function tintFilter() {
+    const t = window.JC_TINT;
+    if (!t) return "none";
+    return `hue-rotate(${t.hue || 0}deg) saturate(${t.sat == null ? 1 : t.sat}) brightness(${t.bri == null ? 1 : t.bri})`;
+  }
+
   function coverDraw(ctx, src, sw, sh, w, h, scale, panX, panY) {
     if (!sw || !sh) return;
     const base = Math.max(w / sw, h / sh);
@@ -138,7 +149,10 @@
       let img = this.images[slot];
       if (!img || !img.complete || !img.naturalWidth) img = this.nearest(slot);
       if (!img) return false;
+      const tinted = this.media.tintable && window.JC_TINT;
+      if (tinted) ctx.filter = tintFilter();
       coverDraw(ctx, img, img.naturalWidth, img.naturalHeight, w, h, 1, 0, 0);
+      if (tinted) ctx.filter = "none";
       return true;
     }
   }
@@ -195,7 +209,10 @@
       const e = easeInOut(clamp(p, 0, 1));
       const { panX, panY } = this.move(e);
       const scale = lerp(this.scale[0], this.scale[1], e);
+      const tinted = this.media.tintable && window.JC_TINT;
+      if (tinted) ctx.filter = tintFilter();
       coverDraw(ctx, img, img.naturalWidth, img.naturalHeight, w, h, scale, panX, panY);
+      if (tinted) ctx.filter = "none";
       return true;
     }
   }
@@ -607,9 +624,10 @@
       if (band > 0 && p > 1 - band) t = clamp((p - (1 - band)) / band, 0, 1);
 
       // Repaint only when the visible state actually changes.
+      const tintKey = window.JC_TINT ? window.JC_TINT.id : "-";
       const token = t >= 0
-        ? `${index}:${ch.backend.stateAt(p)}:t${Math.round(t * 240)}`
-        : `${index}:${ch.backend.stateAt(p)}`;
+        ? `${index}:${ch.backend.stateAt(p)}:t${Math.round(t * 240)}:${tintKey}`
+        : `${index}:${ch.backend.stateAt(p)}:${tintKey}`;
       if (token === this.rendered) return;
       this.rendered = token;
 

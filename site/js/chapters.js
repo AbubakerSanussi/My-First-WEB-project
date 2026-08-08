@@ -82,7 +82,7 @@ window.JC_CHAPTERS = [
         in: 0.06, out: 0.34,
         eyebrow: "Somewhere in the Amazon",
         heading: "Before the light,\nthere was the forest",
-        body: "Ten million years of rain, root and canopy. Everything we serve begins here."
+        body: "Ten million years of rain, root and canopy. Everything in the cup starts here."
       },
       {
         in: 0.46, out: 0.86,
@@ -307,12 +307,18 @@ window.JC_CHAPTERS = [
     swapHint: "assets/video/smoothie.mp4 / juice.mp4 — real product preparation",
     transition: { type: "droplet", band: 0.14 },
     brandPresence: 0.85,
-    /* The four categories from the official logo lockup, in that exact order. */
+    /* The real menu. Jungle Cave is SELF-SERVE: you fill your own cup, hit the
+       topping wall, and pay by weight. Only smoothies are made for you. */
     products: [
-      { name: "Açaí",          note: "Pressed from the palm. Thick, cold, almost black-purple." },
-      { name: "Frozen Yogurt", note: "Soft serve from machines set into the rock wall." },
-      { name: "Smoothies",     note: "Mango, passionfruit, coconut, banana. Blended to order." },
-      { name: "Juice",         note: "Cold-pressed that morning. Nothing from concentrate." }
+      { name: "Açaí Bowls",  kicker: "The signature",
+        note: "100% organic Brazilian açaí, blended thick and served cold. The purple stuff the whole place is built around.",
+        feature: true },
+      { name: "Froyo Wall",  kicker: "Self-serve",
+        note: "Rotating premium frozen yoghurt flavours you pour yourself. Tart, creamy, and dairy-free options in the mix." },
+      { name: "Smoothies",   kicker: "Blended",
+        note: "Fruit-packed smoothies and energy blends made to order, for when you'd rather drink it than spoon it." },
+      { name: "Topping Wall", kicker: "The fun part",
+        note: "Fresh seasonal fruit cut daily, granola, nuts, candy and sauces on tap. Restocked all day long." }
     ],
     /* Soft-serve range — swatches are the actual colour of each serve. */
     flavours: [
@@ -324,10 +330,59 @@ window.JC_CHAPTERS = [
     ],
     copy: [
       {
-        in: 0.05, out: 0.30,
-        eyebrow: "Chapter VIII",
-        heading: "Everything you\nwalked past",
-        body: "The fruit you saw in the canopy. The water you followed. Served cold, at the end of the cave."
+        in: 0.04, out: 0.26,
+        eyebrow: "Chapter VIII · The menu",
+        heading: "Fill your cup,\nyour way",
+        body: "No set menu. No blender queue. You build it — we weigh it at the end."
+      }
+    ]
+  },
+
+
+  /* --------------------------------------------------------------------- */
+  {
+    id: "cup",
+    number: "IX",
+    title: "The Cup",
+    /* The product turntable. Long, so a full revolution reads as one slow
+       continuous rotation rather than a spin. */
+    scrollVh: 620,
+    bg: "#08040e",
+    media: {
+      kind: "frames",
+      dir: "assets/frames/ch09-cup-turntable",
+      count: 180,
+      mobileStride: 3,
+      /* Lets the flavour switcher recolour this chapter live. ONE generated
+         turntable becomes every flavour via hue rotation — no extra renders. */
+      tintable: true
+    },
+    swapHint: "assets/video/cup-turntable.mp4 — a real 360° turntable of the branded cup",
+    transition: { type: "droplet", band: 0.14 },
+    brandPresence: 1,
+    /* Drives the switcher. `hue` is degrees of rotation from the base açaí
+       purple; `sat`/`bri` trim saturation and lift so each reads true.
+       Once a real per-flavour turntable exists, drop the tint and point each
+       flavour at its own frame directory instead. */
+    flavourSwitcher: [
+      { id: "acai",       name: "Açaí",       swatch: "#5B1E99", hue: 0,    sat: 1,    bri: 1 },
+      { id: "strawberry", name: "Strawberry", swatch: "#F0A8BE", hue: 62,   sat: 0.78, bri: 1.24 },
+      { id: "mango",      name: "Mango",      swatch: "#F7CE45", hue: 128,  sat: 1.05, bri: 1.32 },
+      { id: "chocolate",  name: "Chocolate",  swatch: "#8A5A3C", hue: 108,  sat: 0.55, bri: 0.94 },
+      { id: "vanilla",    name: "Vanilla",    swatch: "#F3E9D2", hue: 96,   sat: 0.34, bri: 1.34 },
+      { id: "banana",     name: "Banana",     swatch: "#F5E2B8", hue: 112,  sat: 0.46, bri: 1.3 }
+    ],
+    copy: [
+      {
+        in: 0.03, out: 0.22,
+        eyebrow: "Chapter IX · The cup",
+        heading: "One cup,\nyour rules",
+        body: "Turn it. This is what you're building."
+      },
+      {
+        in: 0.74, out: 0.97,
+        heading: "Then weigh it",
+        body: "One price per 100g. However you filled it."
       }
     ]
   },
@@ -335,7 +390,7 @@ window.JC_CHAPTERS = [
   /* --------------------------------------------------------------------- */
   {
     id: "experience",
-    number: "IX",
+    number: "X",
     title: "The Jungle Cave Experience",
     scrollVh: 440,
     bg: "#080a07",
@@ -350,14 +405,15 @@ window.JC_CHAPTERS = [
     brandPresence: 0.9,
     copy: [
       {
-        in: 0.08, out: 0.42,
-        eyebrow: "Chapter IX",
-        heading: "Stay a while",
-        body: "Stone benches, timber, running water through the floor, daylight falling through a fissure sixty metres up."
+        in: 0.06, out: 0.38,
+        eyebrow: "Chapter IX · How it works",
+        heading: "Choose. Pile it on.\nWeigh. Pay.",
+        body: "Fill your cup with as much açaí or froyo as you like, work the topping wall, then put it on the scale. One price per 100g."
       },
       {
-        in: 0.56, out: 0.92,
-        heading: "It was never\njust the food"
+        in: 0.52, out: 0.90,
+        heading: "Every cup\nis yours",
+        body: "Greenery, purple neon, and a very long topping wall."
       }
     ]
   },
@@ -365,7 +421,7 @@ window.JC_CHAPTERS = [
   /* --------------------------------------------------------------------- */
   {
     id: "reveal",
-    number: "X",
+    number: "XI",
     title: "Final Reveal",
     scrollVh: 520,
     bg: "#0c0803",
@@ -383,9 +439,10 @@ window.JC_CHAPTERS = [
     logoMoment: true,
     copy: [
       {
-        in: 0.08, out: 0.34,
-        heading: "The way out is\nthe way in",
-        body: "Golden light through the cave mouth. The rainforest, still there, waiting."
+        in: 0.06, out: 0.30,
+        eyebrow: "Opening 2026",
+        heading: "Onehunga,\nAuckland",
+        body: "157A Onehunga Mall. We're building the cave now — follow along and be there for opening week."
       }
     ]
   }
